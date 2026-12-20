@@ -2,8 +2,8 @@
 Description=Watch DHCPv6 DS-Lite AFTR-Name state
 
 [Path]
-PathChanged=/run/routeros/dslite/aftr-name
-PathModified=/run/routeros/dslite/aftr-name
+PathChanged=/run/systemwrt/dslite/aftr-name
+PathModified=/run/systemwrt/dslite/aftr-name
 Unit=router-dslite-refresh.service
 
 [Install]

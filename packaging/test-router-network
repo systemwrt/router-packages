@@ -38,14 +38,14 @@ EOF_CONF
 export ROUTER_NETWORKCTL_LOG="$tmp/networkctl.log"
 env=(env PATH="$tmp/bin:$PATH" ROUTER_NETWORK_DISCOVERY="$tmp/discovery" ROUTER_NETWORK_CONFIG="$tmp/network.conf" ROUTER_NETWORK_RUN="$tmp/networkd" ROUTER_NETWORK_STATE="$tmp/state" ROUTER_NETWORK_RELOAD=yes)
 "${env[@]}" "$files/router-network" apply >/dev/null
-test -f "$tmp/networkd/20-routeros-br-lan.netdev"
-grep -qx 'Kind=bridge' "$tmp/networkd/20-routeros-br-lan.netdev"
-grep -qx 'Address=192.168.10.1/24' "$tmp/networkd/20-routeros-br-lan.network"
-! grep -q '^Address=' "$tmp/networkd/20-routeros-lan.network"
-grep -qx 'Bridge=br-lan' "$tmp/networkd/20-routeros-lan.network"
-grep -qx 'Bridge=br-lan' "$tmp/networkd/20-routeros-wlan0.network"
-grep -qx 'Address=192.168.20.1/24' "$tmp/networkd/20-routeros-guest.network"
-grep -qx 'Address=192.168.30.1/24' "$tmp/networkd/20-routeros-iot.network"
+test -f "$tmp/networkd/20-systemwrt-br-lan.netdev"
+grep -qx 'Kind=bridge' "$tmp/networkd/20-systemwrt-br-lan.netdev"
+grep -qx 'Address=192.168.10.1/24' "$tmp/networkd/20-systemwrt-br-lan.network"
+! grep -q '^Address=' "$tmp/networkd/20-systemwrt-lan.network"
+grep -qx 'Bridge=br-lan' "$tmp/networkd/20-systemwrt-lan.network"
+grep -qx 'Bridge=br-lan' "$tmp/networkd/20-systemwrt-wlan0.network"
+grep -qx 'Address=192.168.20.1/24' "$tmp/networkd/20-systemwrt-guest.network"
+grep -qx 'Address=192.168.30.1/24' "$tmp/networkd/20-systemwrt-iot.network"
 grep -qx 'lan=br-lan' "$tmp/state/prefix-map"
 grep -qx 'guest=guest' "$tmp/state/prefix-map"
 grep -qx 'iot=iot' "$tmp/state/prefix-map"
@@ -53,6 +53,6 @@ grep -qx 'iot=iot' "$tmp/state/prefix-map"
 # A topology change removes stale generated files and rewrites the map atomically.
 sed -i '/VLANs=/s/10,20,30,40/10,20,30/' "$tmp/network.conf"
 "${env[@]}" "$files/router-network" apply >/dev/null
-test ! -e "$tmp/networkd/20-routeros-old.network"
+test ! -e "$tmp/networkd/20-systemwrt-old.network"
 ! grep -q '^old=' "$tmp/state/prefix-map"
 echo 'router-network bridge topology, prefix-map, and stale cleanup are valid'

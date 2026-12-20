@@ -43,7 +43,7 @@ class PreviewPackageTest(unittest.TestCase):
             self.assertFalse(a['public_release_authorized'])
             binary = base / 'generator'
             binary.write_bytes(subprocess.check_output(['bsdtar', '-xOf', str(first / a['package']),
-                                                         'usr/lib/routeros/prefix-generator']))
+                                                         'usr/lib/systemwrt/prefix-generator']))
             binary.chmod(0o755)
             prefix = subprocess.check_output([str(binary)]).decode().strip()
             self.assertRegex(prefix, r'^fd[0-9a-f]{2}:[0-9a-f]{4}:[0-9a-f]{4}::/48$')

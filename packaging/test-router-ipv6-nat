@@ -28,13 +28,13 @@ env_pfx=(env ROUTER_PREFIX_LIB="$test_root/lib" ROUTER_PREFIX_ETC="$test_root/et
 "${env_pfx[@]}" "$test_root/lib/prefix-manager" ensure
 grep -qx 'NATRequired=yes' "$test_root/run/active"
 "${env_pfx[@]}" "$test_root/lib/router-ipv6-nat" apply
-test -f "$test_root/nat6/routeros-nat6.nft"
-grep -q 'counter masquerade' "$test_root/nat6/routeros-nat6.nft"
+test -f "$test_root/nat6/systemwrt-nat6.nft"
+grep -q 'counter masquerade' "$test_root/nat6/systemwrt-nat6.nft"
 
 "${env_pfx[@]}" "$test_root/lib/write-delegated" '2409:1234:5678:1200::/56'
 "${env_pfx[@]}" "$test_root/lib/prefix-manager" ensure
 grep -qx 'NATRequired=no' "$test_root/run/active"
 "${env_pfx[@]}" "$test_root/lib/router-ipv6-nat" apply
-test ! -f "$test_root/nat6/routeros-nat6.nft"
+test ! -f "$test_root/nat6/systemwrt-nat6.nft"
 
 echo "router-ipv6-nat apply/flush against NATRequired is valid"

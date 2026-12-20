@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
-lib=${ROUTER_PREFIX_LIB:-/usr/lib/routeros}
-run=${ROUTER_PREFIX_RUN:-/run/routeros/prefix}
+lib=${ROUTER_PREFIX_LIB:-/usr/lib/systemwrt}
+run=${ROUTER_PREFIX_RUN:-/run/systemwrt/prefix}
 networkd=${ROUTER_PREFIX_NETWORKD_RUN:-/run/systemd/network}
-network_run=${ROUTER_NETWORK_RUN:-/run/routeros/network}
+network_run=${ROUTER_NETWORK_RUN:-/run/systemwrt/network}
 map_file=${ROUTER_PREFIX_NETWORK_MAP:-$network_run/prefix-map}
 required_file=${ROUTER_PREFIX_REQUIRED_MAP:-$network_run/prefix-required}
 [ "${1:-}" = apply ] || { echo "usage: prefix-apply apply" >&2; exit 64; }
@@ -32,7 +32,7 @@ done
 
 if [ -r "$run/networkd-directories" ]; then
   while IFS= read -r directory; do
-    [[ $directory =~ ^20-routeros-[a-z][a-z0-9-]*\.network\.d$ ]] || { echo "invalid managed networkd directory: $directory" >&2; exit 65; }
+    [[ $directory =~ ^20-systemwrt-[a-z][a-z0-9-]*\.network\.d$ ]] || { echo "invalid managed networkd directory: $directory" >&2; exit 65; }
     rm -rf "$networkd/$directory"
   done <"$run/networkd-directories"
 fi
@@ -48,7 +48,7 @@ while IFS='=' read -r logical prefix; do
     echo "prefix-apply: skipping unmapped optional allocation: $logical" >&2
     continue
   fi
-  directory="$networkd/20-routeros-$iface.network.d"; mkdir -p "$directory"
+  directory="$networkd/20-systemwrt-$iface.network.d"; mkdir -p "$directory"
   printf '%s\n' "${directory##*/}" >>"$run/networkd-directories.new.$$"
   gateway="${prefix%/*}"; gateway="${gateway%::*}::1/64"
   cat >"$directory/50-prefix.conf" <<EOF_CONF

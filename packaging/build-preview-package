@@ -95,7 +95,7 @@ def build(args):
                          'record_sha256': digest(record_path), 'triplet': record['compiler_triplet']}
         subprocess.run(['bash', '-eu', '-c', 'source "$1"; build', 'build',
                         str(source / 'network/router-prefix/recipe')], env=env, check=True)
-        binary = stage / 'usr/lib/routeros/prefix-generator'
+        binary = stage / 'usr/lib/systemwrt/prefix-generator'
         header = run('readelf', '-h', binary).decode()
         program = run('readelf', '-l', binary).decode()
         if 'Advanced Micro Devices X86-64' not in header:

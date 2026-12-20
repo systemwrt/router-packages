@@ -17,7 +17,7 @@ if ROUTER_NETWORK_DISCOVERY=$here/fixtures/single-nic.conf \
 fi
 
 grep -q 'duplicate VLAN ID: 10' "$work/stderr"
-[[ ! -e $work/network/10-routeros-wan.network ]] || {
+[[ ! -e $work/network/10-systemwrt-wan.network ]] || {
   echo 'test-dup-vlan-id: network files must not be generated' >&2
   exit 1
 }

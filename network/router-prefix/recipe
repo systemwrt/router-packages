@@ -3,18 +3,18 @@ source_kind=internal
 
 build() {
   "${CC:-cc}" -O2 -Wall -Wextra -Werror "$SOURCE_ROOT/prefix-generator.c" -o "$BUILD_DIR/router-prefix-generator"
-  install -Dm755 "$BUILD_DIR/router-prefix-generator" "$DESTDIR/usr/lib/routeros/prefix-generator"
+  install -Dm755 "$BUILD_DIR/router-prefix-generator" "$DESTDIR/usr/lib/systemwrt/prefix-generator"
   for program in prefix-manager prefix-apply write-delegated; do
-    install -Dm755 "$SOURCE_ROOT/$program" "$DESTDIR/usr/lib/routeros/$program"
+    install -Dm755 "$SOURCE_ROOT/$program" "$DESTDIR/usr/lib/systemwrt/$program"
   done
   install -Dm755 "$SOURCE_ROOT/router-prefixctl" "$DESTDIR/usr/bin/router-prefixctl"
-  install -Dm644 "$SOURCE_ROOT/prefix.conf" "$DESTDIR/usr/lib/routeros/prefix.conf"
+  install -Dm644 "$SOURCE_ROOT/prefix.conf" "$DESTDIR/usr/lib/systemwrt/prefix.conf"
   install -Dm644 "$SOURCE_ROOT/prefix-manager.service" "$DESTDIR/usr/lib/systemd/system/prefix-manager.service"
   install -Dm644 "$SOURCE_ROOT/prefix-apply.service" "$DESTDIR/usr/lib/systemd/system/prefix-apply.service"
   install -Dm644 "$SOURCE_ROOT/router-prefix-refresh.service" "$DESTDIR/usr/lib/systemd/system/router-prefix-refresh.service"
   install -Dm644 "$SOURCE_ROOT/router-prefix-delegated.path" "$DESTDIR/usr/lib/systemd/system/router-prefix-delegated.path"
   install -Dm644 "$SOURCE_ROOT/router-prefix.conf" "$DESTDIR/usr/lib/tmpfiles.d/router-prefix.conf"
-  install -d "$DESTDIR/usr/share/routeros/provenance"
+  install -d "$DESTDIR/usr/share/systemwrt/provenance"
   printf '{"component":"router-prefix","source":"router-packages","revision":"%s"}\n' \
-    "$ROUTER_PACKAGES_REVISION" >"$DESTDIR/usr/share/routeros/provenance/router-prefix-build.json"
+    "$ROUTER_PACKAGES_REVISION" >"$DESTDIR/usr/share/systemwrt/provenance/router-prefix-build.json"
 }

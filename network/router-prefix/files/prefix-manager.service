@@ -1,5 +1,5 @@
 [Unit]
-Description=RouterOS IPv6 Prefix Manager
+Description=SystemWrt IPv6 Prefix Manager
 Requires=router-network.service
 Wants=network-online.target
 After=network-online.target router-network.service
@@ -9,8 +9,8 @@ Wants=router-prefix-delegated.path
 
 [Service]
 Type=oneshot
-ExecStart=/usr/lib/routeros/prefix-manager ensure
-ExecStart=/usr/lib/routeros/prefix-apply apply
+ExecStart=/usr/lib/systemwrt/prefix-manager ensure
+ExecStart=/usr/lib/systemwrt/prefix-apply apply
 RemainAfterExit=yes
 
 [Install]

@@ -4,8 +4,8 @@ After=prefix-manager.service
 RequiresMountsFor=/run
 
 [Path]
-PathChanged=/run/routeros/prefix/delegated
-PathModified=/run/routeros/prefix/delegated
+PathChanged=/run/systemwrt/prefix/delegated
+PathModified=/run/systemwrt/prefix/delegated
 Unit=router-prefix-refresh.service
 
 [Install]

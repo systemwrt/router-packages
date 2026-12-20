@@ -14,26 +14,26 @@ ROUTER_NETWORK_RELOAD=no \
   "$pkg/files/router-network" apply
 
 expect=(
-  10-routeros-wan.network
-  20-routeros-lan.netdev
-  20-routeros-lan.network
-  20-routeros-guest.netdev
-  20-routeros-guest.network
-  20-routeros-iot.netdev
-  20-routeros-iot.network
+  10-systemwrt-wan.network
+  20-systemwrt-lan.netdev
+  20-systemwrt-lan.network
+  20-systemwrt-guest.netdev
+  20-systemwrt-guest.network
+  20-systemwrt-iot.netdev
+  20-systemwrt-iot.network
 )
 for f in "${expect[@]}"; do
   [[ -f $work/network/$f ]] || { echo "missing: $f" >&2; exit 1; }
 done
 
-grep -qx 'Name=enp2s0' "$work/network/10-routeros-wan.network"
+grep -qx 'Name=enp2s0' "$work/network/10-systemwrt-wan.network"
 for v in lan guest iot; do
-  grep -qx "VLAN=$v" "$work/network/10-routeros-wan.network"
+  grep -qx "VLAN=$v" "$work/network/10-systemwrt-wan.network"
 done
-grep -qx 'Id=10' "$work/network/20-routeros-lan.netdev"
-grep -qx 'Address=192.168.10.1/24' "$work/network/20-routeros-lan.network"
-grep -qx 'Address=192.168.20.1/24' "$work/network/20-routeros-guest.network"
-grep -qx 'Address=192.168.30.1/24' "$work/network/20-routeros-iot.network"
+grep -qx 'Id=10' "$work/network/20-systemwrt-lan.netdev"
+grep -qx 'Address=192.168.10.1/24' "$work/network/20-systemwrt-lan.network"
+grep -qx 'Address=192.168.20.1/24' "$work/network/20-systemwrt-guest.network"
+grep -qx 'Address=192.168.30.1/24' "$work/network/20-systemwrt-iot.network"
 grep -qx 'Parent=enp2s0' "$work/state/lan"
 
 echo 'test-single-nic: ok'

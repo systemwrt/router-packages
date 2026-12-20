@@ -2,9 +2,9 @@
 # AFTR discovery orchestrator.
 # Priority: explicit AFTR, DHCPv6 Option 64, transix DNS AAAA, cache, stop.
 set -euo pipefail
-run=${ROUTER_DSLITE_RUN:-/run/routeros/dslite}
-etc=${ROUTER_DSLITE_ETC:-/etc/routeros}
-lib=${ROUTER_DSLITE_LIB:-/usr/lib/routeros}
+run=${ROUTER_DSLITE_RUN:-/run/systemwrt/dslite}
+etc=${ROUTER_DSLITE_ETC:-/etc/systemwrt}
+lib=${ROUTER_DSLITE_LIB:-/usr/lib/systemwrt}
 config=${ROUTER_DSLITE_CONFIG:-$etc/router-dslite.conf}
 [ -r "$config" ] || config=$lib/router-dslite.conf
 wan=${ROUTER_DSLITE_DISCOVERY_WAN:-$(sed -n 's/^WAN=//p' "$config" 2>/dev/null | tail -n1)}
@@ -15,7 +15,7 @@ meta_file=${ROUTER_DSLITE_AFTR_META_FILE:-$run/aftr-meta}
 status_file=${ROUTER_DSLITE_DISCOVERY_STATUS:-$run/discovery-status}
 dhcp6=${ROUTER_DSLITE_DISCOVER_DHCP6:-$lib/router-dslite-discover-dhcp6}
 transix=${ROUTER_DSLITE_DISCOVER_TRANSIX:-$lib/router-dslite-discover-transix}
-stop_cmd=${ROUTER_DSLITE_STOP_CMD:-/usr/lib/routeros/router-dslite}
+stop_cmd=${ROUTER_DSLITE_STOP_CMD:-/usr/lib/systemwrt/router-dslite}
 mkdir -p "$run"
 value() { sed -n "s/^$1=//p" "$2" 2>/dev/null | tail -n1; }
 atomic() { local target=$1; shift; umask 077; printf '%s\n' "$@" >"$target.new.$$"; mv -f "$target.new.$$" "$target"; }

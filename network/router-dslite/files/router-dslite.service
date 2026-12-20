@@ -1,6 +1,6 @@
 [Unit]
-Description=RouterOS DS-Lite (IPv4 over IPv6)
-Documentation=file:///usr/lib/routeros/router-dslite.conf
+Description=SystemWrt DS-Lite (IPv4 over IPv6)
+Documentation=file:///usr/lib/systemwrt/router-dslite.conf
 Requires=router-network.service
 After=router-network.service network-online.target router-dslite-discover.service
 Wants=network-online.target router-dslite-discover.service
@@ -9,8 +9,8 @@ Before=router-network-ready.target
 
 [Service]
 Type=oneshot
-ExecStart=/usr/lib/routeros/router-dslite apply
-ExecStop=/usr/lib/routeros/router-dslite stop
+ExecStart=/usr/lib/systemwrt/router-dslite apply
+ExecStop=/usr/lib/systemwrt/router-dslite stop
 RemainAfterExit=yes
 
 [Install]

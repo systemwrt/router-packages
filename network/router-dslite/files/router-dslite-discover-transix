@@ -2,7 +2,7 @@
 # Discover transix AFTR candidates from DNS; no AFTR address is hard-coded.
 # This intentionally does not use the unverified 4over6.info/setup46 path.
 set -euo pipefail
-run=${ROUTER_DSLITE_RUN:-/run/routeros/dslite}
+run=${ROUTER_DSLITE_RUN:-/run/systemwrt/dslite}
 wan=${ROUTER_DSLITE_DISCOVERY_WAN:-enp2s0}
 name=${ROUTER_DSLITE_TRANSIX_AFTR_NAME:-gw.transix.jp}
 dig_cmd=${ROUTER_DSLITE_DIG:-dig}

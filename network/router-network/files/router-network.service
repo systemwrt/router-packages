@@ -1,5 +1,5 @@
 [Unit]
-Description=RouterOS Network Configuration
+Description=SystemWrt Network Configuration
 After=router-nic-discovery.service
 Wants=router-nic-discovery.service
 Before=prefix-manager.service
@@ -7,7 +7,7 @@ Before=prefix-manager.service
 
 [Service]
 Type=oneshot
-ExecStart=/usr/lib/routeros/router-network apply
+ExecStart=/usr/lib/systemwrt/router-network apply
 RemainAfterExit=yes
 
 [Install]

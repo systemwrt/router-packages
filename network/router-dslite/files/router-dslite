@@ -2,9 +2,9 @@
 # DS-Lite control: validate WAN IPv6/AFTR and manage the selected lifecycle backend.
 # ip6tnl manages the B4 tunnel, IPv4 route, forwarding, and package-owned allow rules.
 set -euo pipefail
-lib=${ROUTER_DSLITE_LIB:-/usr/lib/routeros}
-etc=${ROUTER_DSLITE_ETC:-/etc/routeros}
-run=${ROUTER_DSLITE_RUN:-/run/routeros/dslite}
+lib=${ROUTER_DSLITE_LIB:-/usr/lib/systemwrt}
+etc=${ROUTER_DSLITE_ETC:-/etc/systemwrt}
+run=${ROUTER_DSLITE_RUN:-/run/systemwrt/dslite}
 config=${ROUTER_DSLITE_CONFIG:-$etc/router-dslite.conf}
 [ -r "$config" ] || config=$lib/router-dslite.conf
 value() { sed -n "s/^$1=//p" "$2" 2>/dev/null | tail -n1; }
@@ -35,8 +35,8 @@ route_metric=$(conf IPv4RouteMetric); route_metric=${route_metric:-50}
 ipv4_forwarding=$(conf IPv4Forwarding); ipv4_forwarding=${ipv4_forwarding:-yes}
 lan_interfaces=$(conf LANInterfaces); lan_interfaces=${lan_interfaces:-lan,guest,iot}
 firewall_mode=$(conf Firewall); firewall_mode=${firewall_mode:-allow}
-firewall_file=${ROUTER_DSLITE_FIREWALL_FILE:-$run/routeros-dslite.nft}
-network_run=${ROUTER_NETWORK_RUN:-/run/routeros/network}
+firewall_file=${ROUTER_DSLITE_FIREWALL_FILE:-$run/systemwrt-dslite.nft}
+network_run=${ROUTER_NETWORK_RUN:-/run/systemwrt/network}
 prefix_map=${ROUTER_PREFIX_NETWORK_MAP:-$network_run/prefix-map}
 auto_discovery_note="AFTR discovery requires DHCPv6 option 64 or transix DNS fallback"
 write_status() {
@@ -222,7 +222,7 @@ apply_firewall() {
   done
   mkdir -p "$run"; umask 077
   {
-    echo 'table inet routeros_dslite {'
+    echo 'table inet systemwrt_dslite {'
     echo ' chain forward {'
     echo '  type filter hook forward priority -50; policy accept;'
     echo "  iifname { $lan_set } oifname \"$tun\" ct state new,established,related counter accept"
@@ -231,7 +231,7 @@ apply_firewall() {
     echo '}'
   } >"$firewall_file.new.$$"
   mv -f "$firewall_file.new.$$" "$firewall_file"
-  nft delete table inet routeros_dslite 2>/dev/null || true
+  nft delete table inet systemwrt_dslite 2>/dev/null || true
   nft -f "$firewall_file" || {
     rm -f "$firewall_file"
     write_status no "failed to load DS-Lite firewall"; return 1;
@@ -240,7 +240,7 @@ apply_firewall() {
 }
 rollback_ip6tnl() {
   if [ "${firewall_state:-not-configured}" = configured ] && command -v nft >/dev/null; then
-    nft delete table inet routeros_dslite 2>/dev/null || true
+    nft delete table inet systemwrt_dslite 2>/dev/null || true
     rm -f "$firewall_file"
   fi
   if [ "${forwarding_state:-not-configured}" = configured ] && [ -n "${forwarding_previous:-}" ] && command -v sysctl >/dev/null; then
@@ -259,7 +259,7 @@ apply() {
 }
 stop() {
   if [ -r "$state_file" ] && grep -qx 'Firewall=configured' "$state_file" && command -v nft >/dev/null; then
-    nft delete table inet routeros_dslite 2>/dev/null || true
+    nft delete table inet systemwrt_dslite 2>/dev/null || true
   fi
   rm -f "$firewall_file"
   if [ -r "$state_file" ] && grep -qx 'IPv4DefaultRoute=configured' "$state_file" && command -v ip >/dev/null; then

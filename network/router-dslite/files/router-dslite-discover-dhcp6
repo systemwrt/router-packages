@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Validate and resolve the AFTR-Name written by a DHCPv6 Option 64 hook.
 set -euo pipefail
-run=${ROUTER_DSLITE_RUN:-/run/routeros/dslite}
+run=${ROUTER_DSLITE_RUN:-/run/systemwrt/dslite}
 wan=${ROUTER_DSLITE_DISCOVERY_WAN:-enp2s0}
 name_file=${ROUTER_DSLITE_AFTR_NAME_FILE:-$run/aftr-name}
 fail() { echo "router-dslite DHCPv6 discovery: $*" >&2; exit 1; }

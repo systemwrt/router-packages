@@ -42,13 +42,13 @@ grep -qx 'NATRequired=no' <<<"$status"
 grep -qx 'lan=2001:db8:1234:1::/64' <<<"$status"
 
 "${prefix_env[@]}" ROUTER_PREFIX_NETWORKD_RUN="$test_root/networkd" "$test_root/lib/prefix-apply" apply
-grep -qx 'Prefix=2001:db8:1234:1::/64' "$test_root/networkd/20-routeros-br-lan.network.d/50-prefix.conf"
-test -f "$test_root/networkd/20-routeros-guest.network.d/50-prefix.conf"
+grep -qx 'Prefix=2001:db8:1234:1::/64' "$test_root/networkd/20-systemwrt-br-lan.network.d/50-prefix.conf"
+test -f "$test_root/networkd/20-systemwrt-guest.network.d/50-prefix.conf"
 # Missing required mapping is a hard error; there is no logical-name fallback.
 sed -i '/^guest=/d' "$test_root/network/prefix-map"
 if "${prefix_env[@]}" ROUTER_PREFIX_NETWORKD_RUN="$test_root/networkd-missing" "$test_root/lib/prefix-apply" apply >/dev/null 2>&1; then echo "missing prefix-map mapping was accepted" >&2; exit 1; fi
 printf 'guest=guest\n' >>"$test_root/network/prefix-map"
 sed -i '/^guest=2$/d' "$test_root/etc/prefix.conf"
 "${prefix_env[@]}" ROUTER_PREFIX_NETWORKD_RUN="$test_root/networkd" "$test_root/lib/prefix-apply" apply
-test ! -e "$test_root/networkd/20-routeros-guest.network.d"
+test ! -e "$test_root/networkd/20-systemwrt-guest.network.d"
 echo "router-prefix ULA persistence, PD lifecycle, and NATRequired are valid"

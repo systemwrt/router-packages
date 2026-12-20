@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://routeros.example/schema/tiny-layer/v1.json",
+  "$id": "https://systemwrt.example/schema/tiny-layer/v1.json",
   "title": "router-packages tiny-layer v1",
   "description": "The normative shape of tiny/*/features.json. JSON is accepted by the planner; this JSON Schema documents its data model.",
   "type": "object",

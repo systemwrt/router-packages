@@ -1,7 +1,7 @@
 # router-ipv6-nat
 
 Independent consumer of the `router-prefix` registry. Applies nftables NAT66
-when `NATRequired=yes` in `/run/routeros/prefix/active`; flushes otherwise.
+when `NATRequired=yes` in `/run/systemwrt/prefix/active`; flushes otherwise.
 
 Does not select or allocate prefixes. Does not configure networkd RA.
 
@@ -15,7 +15,7 @@ Does not select or allocate prefixes. Does not configure networkd RA.
 ## Rule
 
 ```
-table ip6 routeros_nat6 {
+table ip6 systemwrt_nat6 {
     chain postrouting {
         type nat hook postrouting priority srcnat;
         ip6 saddr <active Prefix> oifname "<WAN>" counter masquerade
@@ -24,4 +24,4 @@ table ip6 routeros_nat6 {
 ```
 
 Uses masquerade (not fixed SNAT) so WAN GUA changes from RA are followed.
-Owns table `routeros_nat6` only; coordinate with firewall4 if reloads drop it.
+Owns table `systemwrt_nat6` only; coordinate with firewall4 if reloads drop it.
