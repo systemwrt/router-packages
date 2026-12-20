@@ -36,7 +36,7 @@ cat >"$tmp/bin/nft" <<'MOCK'
 echo "nft $*" >>"$ROUTER_DSLITE_NFT_LOG"
 case "$1" in
   delete) exit 0 ;;
-  -f) test -r "$2"; grep -q 'table inet routeros_dslite' "$2"; exit $? ;;
+  -f) test -r "$2"; grep -q 'table inet systemwrt_dslite' "$2"; exit $? ;;
   *) exit 1 ;;
 esac
 MOCK
@@ -67,9 +67,9 @@ grep -qx 'IPv4Forwarding=configured' "$tmp/run/state"
 grep -qx 'IPv4ForwardingPrevious=0' "$tmp/run/state"
 grep -qx 'Firewall=configured' "$tmp/run/state"
 grep -qx 'LANInterfaces=lan,guest,iot' "$tmp/run/state"
-grep -Fqx '  iifname { "br-lan", "guest", "iot" } oifname "ds-lite" ct state new,established,related counter accept' "$tmp/run/routeros-dslite.nft"
-grep -Fqx '  iifname "ds-lite" oifname { "br-lan", "guest", "iot" } ct state established,related counter accept' "$tmp/run/routeros-dslite.nft"
-! grep -q masquerade "$tmp/run/routeros-dslite.nft"
+grep -Fqx '  iifname { "br-lan", "guest", "iot" } oifname "ds-lite" ct state new,established,related counter accept' "$tmp/run/systemwrt-dslite.nft"
+grep -Fqx '  iifname "ds-lite" oifname { "br-lan", "guest", "iot" } ct state established,related counter accept' "$tmp/run/systemwrt-dslite.nft"
+! grep -q masquerade "$tmp/run/systemwrt-dslite.nft"
 grep -qx 'LANLinuxInterfaces=br-lan guest iot' "$tmp/run/state"
 grep -Fqx 'sysctl -w net.ipv4.ip_forward=1' "$tmp/sysctl.log"
 grep -qx 'AFTR=2001:db8:100::20' "$tmp/run/state"
@@ -81,9 +81,9 @@ grep -Fqx -- '-4 route add default dev ds-lite metric 50' "$tmp/ip.log"
 grep -Fqx -- '-4 route del default dev ds-lite metric 50' "$tmp/ip.log"
 grep -Fqx -- '-6 tunnel del ds-lite' "$tmp/ip.log"
 grep -Fqx 'sysctl -w net.ipv4.ip_forward=0' "$tmp/sysctl.log"
-grep -Fqx 'nft delete table inet routeros_dslite' "$tmp/nft.log"
+grep -Fqx 'nft delete table inet systemwrt_dslite' "$tmp/nft.log"
 test ! -e "$tmp/run/state"
-test ! -e "$tmp/run/routeros-dslite.nft"
+test ! -e "$tmp/run/systemwrt-dslite.nft"
 # Route installation failure must remove the tunnel and leave no stale state.
 export ROUTER_DSLITE_FAIL_ROUTE=1
 if "${env[@]}" "$files/router-dslite" apply >/dev/null 2>&1; then

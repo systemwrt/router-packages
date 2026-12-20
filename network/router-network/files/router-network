@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-readonly discovery=${ROUTER_NETWORK_DISCOVERY:-/run/routeros/nic-discovery.conf}
-readonly config=${ROUTER_NETWORK_CONFIG:-/etc/routeros/network.conf}
-readonly default_config=/usr/lib/routeros/network.conf
+readonly discovery=${ROUTER_NETWORK_DISCOVERY:-/run/systemwrt/nic-discovery.conf}
+readonly config=${ROUTER_NETWORK_CONFIG:-/etc/systemwrt/network.conf}
+readonly default_config=/usr/lib/systemwrt/network.conf
 readonly run_dir=${ROUTER_NETWORK_RUN:-/run/systemd/network}
-readonly state_dir=${ROUTER_NETWORK_STATE:-/run/routeros/network}
+readonly state_dir=${ROUTER_NETWORK_STATE:-/run/systemwrt/network}
 readonly reload=${ROUTER_NETWORK_RELOAD:-yes}
 
 fail() { printf 'router-network: %s\n' "$*" >&2; exit 1; }
@@ -42,34 +42,34 @@ for port in "${bridge_port_array[@]}"; do valid_port "$port" || fail "invalid br
 
 mkdir -p "$run_dir" "$state_dir"
 tmp=$(mktemp -d "$run_dir/.router-network.XXXXXX"); trap 'rm -rf "$tmp"' EXIT
-wan_network=$tmp/10-routeros-wan.network
+wan_network=$tmp/10-systemwrt-wan.network
 {
   echo '[Match]'; echo "Name=$wan_if"; echo; echo '[Network]'
   echo 'IPv6AcceptRA=yes'; echo 'IPv6Forwarding=yes'; echo 'LinkLocalAddressing=ipv6'
 } >"$wan_network"
-bridge_netdev=$tmp/20-routeros-$bridge_name.netdev
+bridge_netdev=$tmp/20-systemwrt-$bridge_name.netdev
 cat >"$bridge_netdev" <<EOF_NETDEV
 [NetDev]
 Name=$bridge_name
 Kind=bridge
 EOF_NETDEV
-bridge_network=$tmp/20-routeros-$bridge_name.network
+bridge_network=$tmp/20-systemwrt-$bridge_name.network
 {
   echo '[Match]'; echo "Name=$bridge_name"; echo; echo '[Network]'
   [[ -n $bridge_address ]] && echo "Address=$bridge_address"
   echo 'IPv6Forwarding=yes'; echo 'LinkLocalAddressing=ipv6'
 } >"$bridge_network"
 
-declare -a generated=("10-routeros-wan.network" "20-routeros-$bridge_name.netdev" "20-routeros-$bridge_name.network")
+declare -a generated=("10-systemwrt-wan.network" "20-systemwrt-$bridge_name.netdev" "20-systemwrt-$bridge_name.network")
 : >"$tmp/state-files"
 : >"$tmp/prefix-map"
 : >"$tmp/prefix-required"
 printf '%s\n' "lan=$bridge_name" >>"$tmp/prefix-map"
 printf '%s\n' lan >>"$tmp/prefix-required"
 for port in "${bridge_port_array[@]}"; do
-  port_network=$tmp/20-routeros-$port.network
+  port_network=$tmp/20-systemwrt-$port.network
   { echo '[Match]'; echo "Name=$port"; echo; echo '[Network]'; echo "Bridge=$bridge_name"; } >"$port_network"
-  generated+=("20-routeros-$port.network")
+  generated+=("20-systemwrt-$port.network")
 done
 
 declare -A seen_vlan_ids=() seen_names=()
@@ -86,7 +86,7 @@ while IFS= read -r vid; do
   address=$(section_value "$config_file" "VLAN:$vid" Address)
   if [[ $name == lan ]]; then bridge=${bridge:-$bridge_name}; address=; fi
   if [[ $name == lan && $bridge != "$bridge_name" ]]; then fail "lan VLAN must attach to $bridge_name"; fi
-  cat >"$tmp/20-routeros-$name.netdev" <<EOF_NETDEV
+  cat >"$tmp/20-systemwrt-$name.netdev" <<EOF_NETDEV
 [NetDev]
 Name=$name
 Kind=vlan
@@ -99,14 +99,14 @@ EOF_NETDEV
     [[ -n $bridge ]] && echo "Bridge=$bridge"
     [[ -n $address ]] && echo "Address=$address"
     echo 'IPv6Forwarding=yes'; echo 'LinkLocalAddressing=ipv6'
-  } >"$tmp/20-routeros-$name.network"
+  } >"$tmp/20-systemwrt-$name.network"
   {
     echo "Interface=$name"; echo "VLANID=$vid"; echo "Parent=$wan_if"
     [[ -n $bridge ]] && echo "Bridge=$bridge"
     [[ -n $address ]] && echo "Address=$address"
   } >"$tmp/state-$name"
   echo "VLAN=$name" >>"$wan_network"
-  generated+=("20-routeros-$name.netdev" "20-routeros-$name.network")
+  generated+=("20-systemwrt-$name.netdev" "20-systemwrt-$name.network")
   printf '%s\n' "$name" >>"$tmp/state-files"
   case "$name" in guest|iot) printf '%s=%s\n' "$name" "$name" >>"$tmp/prefix-map"; printf '%s\n' "$name" >>"$tmp/prefix-required";; esac
   printf 'router-network: VLAN %s -> %s%s\n' "$vid" "$name" "${address:+ address=$address}"
@@ -117,7 +117,7 @@ done
 
 if [[ -r $state_dir/generated ]]; then
   while IFS= read -r old; do
-    [[ $old =~ ^(10-routeros-wan\.network|20-routeros-[a-z][a-z0-9-]*\.(netdev|network))$ ]] || fail "invalid managed file recorded: $old"
+    [[ $old =~ ^(10-systemwrt-wan\.network|20-systemwrt-[a-z][a-z0-9-]*\.(netdev|network))$ ]] || fail "invalid managed file recorded: $old"
     rm -f "$run_dir/$old"
   done <"$state_dir/generated"
 fi

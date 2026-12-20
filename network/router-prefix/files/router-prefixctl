@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-lib=${ROUTER_PREFIX_LIB:-/usr/lib/routeros}
+lib=${ROUTER_PREFIX_LIB:-/usr/lib/systemwrt}
 case ${1:-} in
   show|status|list|generate) exec "$lib/prefix-manager" "$1" ;;
   allocate) shift; exec "$lib/prefix-manager" allocate "$@" ;;

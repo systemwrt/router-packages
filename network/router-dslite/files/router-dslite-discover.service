@@ -1,9 +1,9 @@
 [Unit]
-Description=RouterOS DS-Lite AFTR discovery
+Description=SystemWrt DS-Lite AFTR discovery
 After=network-online.target
 Wants=network-online.target
 Before=router-dslite.service
 
 [Service]
 Type=oneshot
-ExecStart=/usr/lib/routeros/router-dslite-discover
+ExecStart=/usr/lib/systemwrt/router-dslite-discover

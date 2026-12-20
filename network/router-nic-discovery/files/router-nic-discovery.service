@@ -1,5 +1,5 @@
 [Unit]
-Description=Discover physical Ethernet devices for RouterOS
+Description=Discover physical Ethernet devices for SystemWrt
 DefaultDependencies=no
 After=systemd-udevd.service systemd-tmpfiles-setup.service
 Before=network-pre.target router-network-ready.target
@@ -7,7 +7,7 @@ Wants=network-pre.target
 
 [Service]
 Type=oneshot
-ExecStart=/usr/lib/routeros/nic-discovery
+ExecStart=/usr/lib/systemwrt/nic-discovery
 RemainAfterExit=yes
 
 [Install]

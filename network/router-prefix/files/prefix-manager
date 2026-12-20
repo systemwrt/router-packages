@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Persistent registry and source-selection policy for router IPv6 prefixes.
 set -euo pipefail
-lib=${ROUTER_PREFIX_LIB:-/usr/lib/routeros}; etc=${ROUTER_PREFIX_ETC:-/etc/routeros}
-state=${ROUTER_PREFIX_STATE:-/var/lib/routeros/prefix}; run=${ROUTER_PREFIX_RUN:-/run/routeros/prefix}
+lib=${ROUTER_PREFIX_LIB:-/usr/lib/systemwrt}; etc=${ROUTER_PREFIX_ETC:-/etc/systemwrt}
+state=${ROUTER_PREFIX_STATE:-/var/lib/systemwrt/prefix}; run=${ROUTER_PREFIX_RUN:-/run/systemwrt/prefix}
 config=${ROUTER_PREFIX_CONFIG:-$etc/prefix.conf}; pd_file=${ROUTER_PREFIX_PD_FILE:-$run/delegated}
 generator=${ROUTER_PREFIX_GENERATOR:-$lib/prefix-generator}
 [ -r "$config" ] || config=$lib/prefix.conf

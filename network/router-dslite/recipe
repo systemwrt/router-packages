@@ -2,17 +2,17 @@
 source_kind=internal
 
 build() {
-  install -Dm755 "$SOURCE_ROOT/router-dslite" "$DESTDIR/usr/lib/routeros/router-dslite"
-  install -Dm644 "$SOURCE_ROOT/router-dslite.conf" "$DESTDIR/usr/lib/routeros/router-dslite.conf"
+  install -Dm755 "$SOURCE_ROOT/router-dslite" "$DESTDIR/usr/lib/systemwrt/router-dslite"
+  install -Dm644 "$SOURCE_ROOT/router-dslite.conf" "$DESTDIR/usr/lib/systemwrt/router-dslite.conf"
   install -Dm644 "$SOURCE_ROOT/router-dslite.service" "$DESTDIR/usr/lib/systemd/system/router-dslite.service"
   install -Dm644 "$SOURCE_ROOT/router-dslite-refresh.service" "$DESTDIR/usr/lib/systemd/system/router-dslite-refresh.service"
-  install -Dm755 "$SOURCE_ROOT/router-dslite-discover" "$DESTDIR/usr/lib/routeros/router-dslite-discover"
-  install -Dm755 "$SOURCE_ROOT/router-dslite-discover-dhcp6" "$DESTDIR/usr/lib/routeros/router-dslite-discover-dhcp6"
-  install -Dm755 "$SOURCE_ROOT/router-dslite-discover-transix" "$DESTDIR/usr/lib/routeros/router-dslite-discover-transix"
+  install -Dm755 "$SOURCE_ROOT/router-dslite-discover" "$DESTDIR/usr/lib/systemwrt/router-dslite-discover"
+  install -Dm755 "$SOURCE_ROOT/router-dslite-discover-dhcp6" "$DESTDIR/usr/lib/systemwrt/router-dslite-discover-dhcp6"
+  install -Dm755 "$SOURCE_ROOT/router-dslite-discover-transix" "$DESTDIR/usr/lib/systemwrt/router-dslite-discover-transix"
   install -Dm644 "$SOURCE_ROOT/router-dslite-discover.service" "$DESTDIR/usr/lib/systemd/system/router-dslite-discover.service"
   install -Dm644 "$SOURCE_ROOT/router-dslite-discover.path" "$DESTDIR/usr/lib/systemd/system/router-dslite-discover.path"
   install -Dm644 "$SOURCE_ROOT/router-dslite.tmpfiles.conf" "$DESTDIR/usr/lib/tmpfiles.d/router-dslite.conf"
-  install -d "$DESTDIR/usr/share/routeros/provenance"
+  install -d "$DESTDIR/usr/share/systemwrt/provenance"
   printf '{"component":"router-dslite","source":"router-packages","revision":"%s"}\n' \
-    "$ROUTER_PACKAGES_REVISION" >"$DESTDIR/usr/share/routeros/provenance/router-dslite-build.json"
+    "$ROUTER_PACKAGES_REVISION" >"$DESTDIR/usr/share/systemwrt/provenance/router-dslite-build.json"
 }

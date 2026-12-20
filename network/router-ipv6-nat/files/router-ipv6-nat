@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
 # Apply or flush IPv6 NAT66 from router-prefix registry (NATRequired).
 set -euo pipefail
-lib=${ROUTER_IPV6_NAT_LIB:-/usr/lib/routeros}
-etc=${ROUTER_IPV6_NAT_ETC:-/etc/routeros}
-run_prefix=${ROUTER_PREFIX_RUN:-/run/routeros/prefix}
-run_nat=${ROUTER_IPV6_NAT_RUN:-/run/routeros/nat6}
+lib=${ROUTER_IPV6_NAT_LIB:-/usr/lib/systemwrt}
+etc=${ROUTER_IPV6_NAT_ETC:-/etc/systemwrt}
+run_prefix=${ROUTER_PREFIX_RUN:-/run/systemwrt/prefix}
+run_nat=${ROUTER_IPV6_NAT_RUN:-/run/systemwrt/nat6}
 config=${ROUTER_IPV6_NAT_CONFIG:-$etc/router-ipv6-nat.conf}
 [ -r "$config" ] || config=$lib/router-ipv6-nat.conf
 value() { sed -n "s/^$1=//p" "$2" 2>/dev/null | tail -n1; }
 conf() { value "$1" "$config" || true; }
 
 active=$run_prefix/active
-nft_file=$run_nat/routeros-nat6.nft
-table=$(conf Table); table=${table:-routeros_nat6}
+nft_file=$run_nat/systemwrt-nat6.nft
+table=$(conf Table); table=${table:-systemwrt_nat6}
 wan=$(conf WAN); wan=${wan:-enp2s0}
 enabled=$(conf Enabled); enabled=${enabled:-yes}
 

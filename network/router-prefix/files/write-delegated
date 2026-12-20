@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Atomically publish or clear /run/routeros/prefix/delegated for router-prefix.
+# Atomically publish or clear /run/systemwrt/prefix/delegated for router-prefix.
 # Usage:
 #   write-delegated 2406:db8:cafe::/56
 #   write-delegated --clear
 set -euo pipefail
-run=${ROUTER_PREFIX_RUN:-/run/routeros/prefix}
+run=${ROUTER_PREFIX_RUN:-/run/systemwrt/prefix}
 pd_file=${ROUTER_PREFIX_PD_FILE:-$run/delegated}
 case ${1:-} in
   --clear)

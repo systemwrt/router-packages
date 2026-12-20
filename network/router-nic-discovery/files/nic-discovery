@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 shopt -s nullglob extglob
-readonly config=${ROUTER_NIC_DISCOVERY_CONFIG:-/etc/routeros/nic-discovery.conf}
-readonly run_dir=${ROUTER_NIC_DISCOVERY_RUN:-/run/routeros}
+readonly config=${ROUTER_NIC_DISCOVERY_CONFIG:-/etc/systemwrt/nic-discovery.conf}
+readonly run_dir=${ROUTER_NIC_DISCOVERY_RUN:-/run/systemwrt}
 readonly sys_class_net=${ROUTER_NIC_DISCOVERY_SYS_CLASS_NET:-/sys/class/net}
 fail() { printf 'router-nic-discovery: %s\n' "$*" >&2; exit 1; }
 [[ -d $sys_class_net ]] || fail "network device directory not found: $sys_class_net"

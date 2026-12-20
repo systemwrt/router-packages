@@ -1,9 +1,9 @@
 [Unit]
-Description=Apply RouterOS IPv6 Prefix Runtime Configuration
+Description=Apply SystemWrt IPv6 Prefix Runtime Configuration
 Requires=router-network.service
 After=router-network.service prefix-manager.service
 Wants=prefix-manager.service
 
 [Service]
 Type=oneshot
-ExecStart=/usr/lib/routeros/prefix-apply apply
+ExecStart=/usr/lib/systemwrt/prefix-apply apply

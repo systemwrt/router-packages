@@ -18,7 +18,7 @@ if ROUTER_NETWORK_DISCOVERY=$here/fixtures/multi-nic.conf \
 fi
 
 grep -q 'WAN is unassigned' "$work/stderr"
-[[ ! -e $work/network/10-routeros-wan.network ]] || {
+[[ ! -e $work/network/10-systemwrt-wan.network ]] || {
   echo 'test-multi-nic: WAN network file must not be generated' >&2
   exit 1
 }
